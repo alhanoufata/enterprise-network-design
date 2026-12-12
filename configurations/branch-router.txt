@@ -1,0 +1,63 @@
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Branch-Router
+!
+ip cef
+no ipv6 cef
+spanning-tree mode pvst
+!
+! --- Sub-Interfaces (Inter-VLAN Routing - Branch Office) ---
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.50
+ description Guest_VLAN_50
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+ ip helper-address 192.168.40.10
+!
+interface GigabitEthernet0/0/0.60
+ description Sales_VLAN_60
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+ ip helper-address 192.168.40.10
+!
+! --- Point-to-Point Link to Main Office ---
+interface GigabitEthernet0/0/1
+ description Link_to_Head_Office
+ ip address 10.0.0.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+! --- Dynamic Routing (OSPF) ---
+router ospf 1
+ log-adjacency-changes
+ network 192.168.50.0 0.0.0.255 area 0
+ network 192.168.60.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+!
+! --- Default Static Route ---
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.0.0.1
+!
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+!
+end
