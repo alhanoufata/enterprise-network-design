@@ -23,7 +23,7 @@ This project demonstrates the design and configuration of a segmented enterprise
 - DHCP and DNS
 - HTTP
 - Access Control Lists (ACLs)
-- Network Address Translation (NAT)
+-  NAT/PAT (configuration attempted; not validated)
 
 ## Network Design
 
@@ -43,7 +43,7 @@ Centralized NAT configuration was attempted but has not yet been fully validated
 
 ## Project Files
 
-- `project-folder/`: Packet Tracer project file.
+- `project.pkt: Cisco Packet Tracer project file.
 - `screenshots/`: Evidence of network configuration and testing.
 - `configurations/`: Device configuration excerpts.
 - `documentation/`: Addressing plan, design notes, and test results.
