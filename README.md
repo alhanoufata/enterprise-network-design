@@ -1,4 +1,4 @@
-# enterprise-network-design
+# Enterprise-Network
 # Multi-Site Enterprise Network Design with Cisco Packet Tracer
 
 ## Project Overview
